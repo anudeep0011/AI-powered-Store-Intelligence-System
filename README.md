@@ -1,44 +1,85 @@
-# Store Intelligence System (Store ST1008)
+# Store Intelligence & Predictive Analytics System
 
-An end-to-end computer vision and analytics pipeline designed for **Apex Retail Store ST1008** (Brigade Road, Bangalore). This system processes raw CCTV feeds from five camera angles, tracks and deduplicates unique visitor sessions using appearance Re-ID, computes real-time conversion rates, triggers operational alerts, and streams updates live to a premium web dashboard.
+An end-to-end computer vision and retail analytics pipeline. It processes raw CCTV feeds, tracks unique visitor sessions using appearance Re-ID, filters staff using a rolling majority vote classifier, attributes customer dwell times to POS transactions, forecasts visitor spends using a Random Forest regressor, and streams live telemetry to a Next.js 14 telemetry dashboard.
 
 ---
 
-## 🚀 Setup & Execution (Exactly 5 Commands)
+## 🐳 Quick Start with Docker (Run both Backend & Frontend)
+
+Reviewers can clone the repository and spin up the complete production-grade application stack (FastAPI Backend, PostgreSQL Database, and Next.js Frontend Dashboard) with a single command:
 
 ```bash
-git clone <repo_url> && cd store-intelligence
-cp .env.example .env
+# 1. Clone the repository
+git clone https://github.com/anudeep0011/AI-powered-Store-Intelligence-System.git && cd AI-powered-Store-Intelligence-System
+
+# 2. Build and launch all Docker containers
 docker compose up --build -d
-python pipeline/run.sh ./videos/
-python pipeline/replay.py
 ```
+* **Dashboard Frontend:** [http://localhost:3000](http://localhost:3000)
+* **FastAPI Interactive API Docs:** [http://localhost:8000/docs](http://localhost:8000/docs)
 
 ---
 
-## 📊 Live Dashboard & Deployment
+## 📊 Live Production Deployment
 
-* **Live Dashboard URL:** [https://apex-store-intel.vercel.app](https://apex-store-intel.vercel.app)
-* **API base URL (production):** `https://apex-store-intel.vercel.app/api`
-* **Local API endpoint:** [http://localhost:8000](http://localhost:8000)
-
-The live web dashboard is hosted on **Vercel** and connects to a cloud **Supabase PostgreSQL** instance. It uses **Supabase Realtime WebSockets** to broadcast and draw live charts, heatmaps, and anomalies without requiring page refreshes as events stream in from the detection pipeline.
+* **Live Telemetry Dashboard URL:** [https://ai-powered-store-intelligence-system.vercel.app](https://ai-powered-store-intelligence-system.vercel.app)
+* **GitHub Repository URL:** [https://github.com/anudeep0011/AI-powered-Store-Intelligence-System](https://github.com/anudeep0011/AI-powered-Store-Intelligence-System)
 
 ---
 
 ## 🛠 Decoupled Architecture
 
-The repository is modularly designed into four distinct and independently deployable layers:
+The repository is modularly designed into four distinct layers:
 
-1. **`pipeline/` (Detection & Tracking):** Sequential frame-processing loops in OpenCV, featuring dual YOLOv8 deep learning and background subtraction motion fallbacks.
-2. **`app/` (REST Analytics API):** Highly robust FastAPI backend with bulk-deduplicating idempotent ingestion pipelines, rolling anomalies checks, and health lag monitors.
-3. **`tests/` (Unit Testing):** 14 comprehensive pytest scenarios validating edge cases like empty store periods, staff filtering, re-entries, and queue spikes.
-4. **`dashboard/` (Next.js Dashboard):** Stunning obsidian-black web layout built with Vanilla CSS and Recharts.
+1. **`pipeline/` (Detection & Tracking):** Video frame-processing loop featuring YOLOv8 + ByteTrack object tracking and trajectory/color-assisted Re-ID, optimized for CPU.
+2. **`app/` (FastAPI REST Analytics Backend):** Highly robust Python backend featuring bulk-deduplicating idempotent ingestion pipelines, rolling anomalies checks, spatiotemporal POS transaction mapping, and Random Forest spend modeling.
+3. **`dashboard/` (Next.js Telemetry Frontend):** Modern dashboard visualising metrics, funnel dropoffs, anomalies console, ML feature drivers, and coordinate density hotspots on the floor map.
+4. **`tests/` (Pytest Validation Suite):** 19 comprehensive pytest scenarios validating metrics edge cases, staff filtering, re-entry tracking, and spatiotemporal attribution.
 
 ---
 
-## What I Would Do With Another Week:
-1. Move event ingestion to async queue (Redis Streams) for 40-store scale — current sync writes bottleneck at ~500 events/sec.
-2. Train Re-ID model on overhead CCTV angles specifically — OSNet was trained on eye-level benchmarks not 45-degree retail CCTV.
-3. Add feedback loop: when POS transactions don't correlate with billing zone visits, flag for manual review to catch detection gaps the model cannot self-report.
+## 🔗 Local API Endpoint Links
 
+When the backend container is running (via `docker compose up` or local virtual environment), you can query or interact with the REST API directly through these links:
+
+* **Interactive OpenAPI Documentation:** [http://localhost:8000/docs](http://localhost:8000/docs)
+* **API Health & Status:** [http://localhost:8000/health](http://localhost:8000/health)
+* **Root API Greeting:** [http://localhost:8000/](http://localhost:8000/)
+
+### Store-Specific Telemetry & ML (Replace `{id}` with `ST1008` or `STORE_BLR_002`)
+* **Real-time Metrics:** [http://localhost:8000/stores/ST1008/metrics](http://localhost:8000/stores/ST1008/metrics)
+* **Customer Funnel stages:** [http://localhost:8000/stores/ST1008/funnel](http://localhost:8000/stores/ST1008/funnel)
+* **Store Hotspot Dwell Frequencies:** [http://localhost:8000/stores/ST1008/heatmap](http://localhost:8000/stores/ST1008/heatmap)
+* **Operational Anomalies Logs:** [http://localhost:8000/stores/ST1008/anomalies](http://localhost:8000/stores/ST1008/anomalies)
+* **Random Forest ML Spend Analytics:** [http://localhost:8000/stores/ST1008/predictive-analytics](http://localhost:8000/stores/ST1008/predictive-analytics)
+* **Floor Map Dwell Density Hotspots:** [http://localhost:8000/stores/ST1008/hotspots](http://localhost:8000/stores/ST1008/hotspots)
+
+---
+
+## 🧪 Local Execution (Alternative manual run)
+
+### 1. Run the FastAPI Backend
+```bash
+cd app
+python -m venv venv
+source venv/bin/activate       # On Windows: venv\Scripts\activate
+pip install -r requirements.txt
+python seed.py                 # Seed daily store layout metadata & POS baseline
+uvicorn main:app --reload
+```
+
+### 2. Run the Next.js Dashboard
+```bash
+cd dashboard
+npm install
+npm run dev
+```
+
+### 3. Run the Video Detection Pipeline
+```bash
+cd pipeline
+python -m venv venv
+source venv/bin/activate       # On Windows: venv\Scripts\activate
+pip install -r ../app/requirements.txt opencv-python ultralytics supervision
+python detect.py CAM_4 "path/to/CAM 4.mp4"
+```

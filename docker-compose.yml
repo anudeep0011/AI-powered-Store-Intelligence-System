@@ -19,6 +19,18 @@ services:
       timeout: 5s
       retries: 5
 
+  dashboard:
+    build:
+      context: ./dashboard
+      dockerfile: Dockerfile
+    ports:
+      - '3000:3000'
+    environment:
+      NEXT_PUBLIC_API_URL: http://localhost:8000
+    depends_on:
+      api:
+        condition: service_healthy
+
   db:
     image: postgres:15-alpine
     environment:

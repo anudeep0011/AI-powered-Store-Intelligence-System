@@ -16,6 +16,7 @@ env/
 
 # Media & Datasets (Video and CSV/Excel files)
 *.mp4
+!dashboard/public/videos/**/*.mp4
 *.avi
 *.mkv
 *.csv
@@ -39,3 +40,4 @@ fromCollab/
 *extracted.txt
 CHOICES.md
 DESIGN.md
+dashboard/resources/

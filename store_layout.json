@@ -1,0 +1,44 @@
+{
+  "STORE_BLR_002": {
+    "store_id": "STORE_BLR_002",
+    "store_name": "Store_1_Brigade_Road",
+    "date": "2026-04-10",
+    "open_hours": { "open": "11:00", "close": "22:00" },
+    "cameras": {
+      "CAM_3": { "role": "entry", "zone": "ENTRY_THRESHOLD" },
+      "CAM_1": { "role": "left_floor_zones", "zones": ["WALL_UNITS_LEFT", "WALL_UNITS_RIGHT"] },
+      "CAM_2": { "role": "right_floor_zones", "zones": ["MAKEUP_CENTER"] },
+      "CAM_5": { "role": "cash_counter", "zones": ["CASH_COUNTER"] },
+      "CAM_4": { "role": "BOH_staff_only", "zones": ["BOH_STAFF_AREA"], "staff_only": true }
+    },
+    "zones": [
+      {"id": "ENTRY_THRESHOLD", "camera": "CAM_3"},
+      {"id": "WALL_UNITS_LEFT", "camera": "CAM_1", "sku_zone": "WALL_UNITS_LEFT"},
+      {"id": "WALL_UNITS_RIGHT", "camera": "CAM_1", "sku_zone": "WALL_UNITS_RIGHT"},
+      {"id": "MAKEUP_CENTER", "camera": "CAM_2", "sku_zone": "MAKEUP_CENTER"},
+      {"id": "CASH_COUNTER", "camera": "CAM_5", "is_billing": true},
+      {"id": "BOH_STAFF_AREA", "camera": "CAM_4", "staff_only": true}
+    ]
+  },
+  "STORE_BLR_001": {
+    "store_id": "STORE_BLR_001",
+    "store_name": "Store_2",
+    "date": "2026-04-10",
+    "open_hours": { "open": "11:00", "close": "22:00" },
+    "cameras": {
+      "CAM_3": { "role": "entry", "zone": "ENTRY_THRESHOLD" },
+      "CAM_1": { "role": "floor", "zones": ["BACK_WALL"] },
+      "CAM_2": { "role": "floor", "zones": ["FRONT_WALL", "MAKEUP_UNIT", "NAIL_FRAGRANCE", "ACCESSORIES"] },
+      "CAM_5": { "role": "billing", "zones": ["CASH_COUNTER"] }
+    },
+    "zones": [
+      {"id": "ENTRY_THRESHOLD", "camera": "CAM_3"},
+      {"id": "BACK_WALL", "camera": "CAM_1", "sku_zones": ["Salm", "TFS", "Minimalist", "Aqualogi", "Foxtal", "JC"]},
+      {"id": "FRONT_WALL", "camera": "CAM_2", "sku_zones": ["Fac", "Mars+Nybae", "Mens", "Lo'real", "Beaut"]},
+      {"id": "MAKEUP_UNIT", "camera": "CAM_2", "sku_zone": "MAKEUP_UNIT"},
+      {"id": "CASH_COUNTER", "camera": "CAM_5", "is_billing": true},
+      {"id": "NAIL_FRAGRANCE", "camera": "CAM_2", "sku_zone": "NAIL_FRAGRANCE"},
+      {"id": "ACCESSORIES", "camera": "CAM_2", "sku_zone": "ACCESSORIES"}
+    ]
+  }
+}

@@ -1,0 +1,41 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual Environment
+venv/
+ENV/
+env/
+.venv/
+
+# Local databases & logs
+*.db
+*.jsonl
+*.log
+
+# Media & Datasets (Video and CSV/Excel files)
+*.mp4
+*.avi
+*.mkv
+*.csv
+*.xlsx
+*.xls
+*.pdf
+*.docx
+
+# Project artifacts & temp files
+.env
+.pytest_cache/
+.next/
+node_modules/
+yolov8n.pt
+extracted_image_*.png
+
+# Ignore scratch/temp folders
+scratch/
+Updated Resources/
+fromCollab/
+*extracted.txt
+CHOICES.md
+DESIGN.md
